@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1> CityMenderSA</h1>
+<p style="text-align: center; margin-bottom: 30px;">Report potholes in Empangeni and Esikhawini</p>
+
+<div style="text-align: center; margin-bottom: 30px;">
+    <a href="/submit/" class="btn btn-primary">📝 Report a Pothole</a>
+</div>
+
+<h2>Recent Reports</h2>
+{% if reports %}
+    {% for report in reports %}
+    <div class="report-item">
+        <strong>{{ report.tracking_id }}</strong><br>
+        Status: 
+        {% if report.status == 'submitted' %}🟡 Submitted
+        {% elif report.status == 'in_progress' %}🔵 In Progress
+        {% elif report.status == 'resolved' %}🟢 Resolved
+        {% else %}✅ Confirmed{% endif %}<br>
+         {{ report.created_at|date:"d M Y" }}<br>
+        <a href="/track/{{ report.tracking_id }}/" class="btn" style="margin-top: 10px; display: inline-block;">Track →</a>
+    </div>
+    {% endfor %}
+{% else %}
+    <p style="text-align: center; color: #666;">No reports yet. Be the first to report a pothole!</p>
+{% endif %}
+{% endblock %}

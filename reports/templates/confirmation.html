@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="alert-success" style="text-align: center;">
+    <h2>✅ Report Submitted Successfully!</h2>
+</div>
+
+<div style="text-align: center;">
+    <h2>Your Tracking ID: <strong style="color: #28a745; font-size: 28px;">{{ tracking_id }}</strong></h2>
+    <p>Save this ID to track your report status.</p>
+</div>
+
+{% if report.photo %}
+<div style="margin: 20px 0; text-align: center;">
+    <h3>📸 Your Uploaded Photo</h3>
+    <img src="{{ report.photo.url }}" alt="Pothole" style="max-width: 100%; max-height: 300px; border-radius: 10px;">
+</div>
+{% else %}
+<div style="margin: 20px 0; text-align: center;">
+    <p>No photo uploaded</p>
+</div>
+{% endif %}
+
+<div class="progress-tracker">
+    <div class="stage active">
+        <div class="circle">1</div>
+        <div class="label">Submitted</div>
+    </div>
+    <div class="line"></div>
+    <div class="stage">
+        <div class="circle">2</div>
+        <div class="label">In Progress</div>
+    </div>
+    <div class="line"></div>
+    <div class="stage">
+        <div class="circle">3</div>
+        <div class="label">Resolved</div>
+    </div>
+</div>
+
+<div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+    <a href="/track/{{ tracking_id }}/" class="btn btn-success">📊 Track Your Report →</a>
+    <a href="/submit/" class="btn btn-secondary">📝 Report Another</a>
+</div>
+{% endblock %}

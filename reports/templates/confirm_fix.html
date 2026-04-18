@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1> Confirm Resolution</h1>
+<p>Has the pothole at your reported location been fixed?</p>
+
+<form method="post" style="display: flex; gap: 15px; justify-content: center; margin: 30px 0;">
+    {% csrf_token %}
+    <button type="submit" name="confirmed" value="yes" class="btn btn-success">✅ Yes, it's fixed</button>
+    <button type="submit" name="confirmed" value="no" class="btn btn-danger">❌ No, still an issue</button>
+</form>
+
+<div style="text-align: center;">
+    <a href="/track/{{ report.tracking_id }}/" class="btn btn-secondary">← Back to Report</a>
+</div>
+{% endblock %}
